@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>凪釣 — 村から沖へ、ひとりの釣り旅（iPhone）</title>
+  <meta name="description" content="広告なしで、静かに本気の釣り。湖・川・海の堤防・沖のマグロ船・岬の磯へ。ルアーを投げて、合わせて、ドラグを信じて寄せる。湖と川は無料で遊べる iPhone の釣りRPG。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="凪釣 — 村から沖へ、ひとりの釣り旅">
+  <meta property="og:description" content="広告なしで、静かに本気の釣り。湖と川は無料で遊べる iPhone の釣りRPG。">
+  <meta property="og:image" content="https://name-shintaro.github.io/nagituri/media/og.jpg">
+  <meta property="og:url" content="https://name-shintaro.github.io/nagituri/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6840868956">
+  <link rel="icon" href="media/icon.png">
+  <style>
+    :root {
+      --ink: #0b0f22; --navy: #141a33; --cream: #f7eedc; --coral: #f0714b; --gold: #f6b65a; --mute: #b9b3a6;
+      --mincho: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "Noto Serif JP", serif;
+      --gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      --latin: "Avenir Next", "Helvetica Neue", var(--gothic);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ink); color: var(--cream); font: 16px/1.85 var(--gothic); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    img, video { display: block; max-width: 100%; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* hero */
+    .hero { position: relative; overflow: hidden; padding: 72px 0 56px; text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, #2a2346 0%, var(--navy) 45%, var(--ink) 100%); }
+    .mark { position: relative; width: 300px; height: 230px; margin: 0 auto; }
+    .mark svg { position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
+    .mark h1 { position: absolute; inset: 40px 0 auto; margin: 0; font: 600 128px/1 var(--mincho); letter-spacing: 0.06em;
+      text-shadow: 0 10px 50px rgba(11,15,34,.7), 0 3px 10px rgba(11,15,34,.55); }
+    .rule { width: 300px; height: 2px; margin: 4px auto 14px; background: var(--cream); opacity: .85; }
+    .sub { font: 600 13px/1 var(--latin); letter-spacing: .5em; padding-left: .5em; }
+    .tagline { margin: 26px 0 0; font: 600 clamp(22px, 3.4vw, 32px)/1.5 var(--mincho); letter-spacing: .12em; }
+    .lede { margin: 12px auto 0; max-width: 34em; color: var(--mute); }
+    .cta { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; padding: 16px 34px; border-radius: 999px;
+      background: var(--cream); color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: .04em;
+      box-shadow: 0 0 0 4px rgba(240,113,75,.95), 0 18px 50px rgba(3,5,14,.6); transition: transform .15s; }
+    .cta:hover { transform: translateY(-2px); }
+    .cta svg { width: 22px; height: 22px; }
+    .price { margin-top: 14px; font-size: 14px; color: var(--mute); }
+    .film { margin: 46px auto 0; max-width: 1040px; border-radius: 22px; overflow: hidden;
+      box-shadow: 0 40px 90px rgba(3,5,14,.65), 0 0 0 3px rgba(247,238,220,.85); background: #000; }
+
+    /* hook */
+    .hook { padding: 96px 0; text-align: center; }
+    .hook p.big { margin: 0; font: 600 clamp(44px, 9vw, 96px)/1.2 var(--mincho); letter-spacing: .08em; }
+    .hook p.small { margin: 22px auto 0; max-width: 32em; color: var(--mute); }
+
+    .label { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 26px;
+      font: 600 13px/1 var(--latin); letter-spacing: .42em; }
+    .label::before, .label::after { content: ""; width: 48px; height: 2px; background: var(--coral); }
+    h2 { margin: 0 0 12px; text-align: center; font: 600 clamp(30px, 5vw, 46px)/1.3 var(--mincho); letter-spacing: .1em; }
+    section.block { padding: 84px 0; border-top: 1px solid rgba(247,238,220,.08); }
+    .intro { margin: 0 auto 46px; max-width: 36em; text-align: center; color: var(--mute); }
+
+    /* verbs */
+    .verbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+    .verb { background: rgba(247,238,220,.04); border: 1px solid rgba(247,238,220,.1); border-radius: 18px; overflow: hidden; }
+    .verb img { aspect-ratio: 2556 / 1179; object-fit: cover; width: 100%; }
+    .verb div { padding: 18px 22px 24px; }
+    .verb b { display: block; font: 600 34px/1.3 var(--mincho); letter-spacing: .08em; }
+    .verb b small { margin-left: 10px; font: 600 11px/1 var(--latin); letter-spacing: .3em; color: var(--coral); vertical-align: middle; }
+    .verb p { margin: 6px 0 0; color: var(--mute); font-size: 15px; }
+
+    /* spots */
+    .spots { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; counter-reset: s; }
+    .spot { padding: 22px; border-radius: 16px; background: linear-gradient(160deg, rgba(246,182,90,.12), rgba(240,113,75,.04)); border: 1px solid rgba(246,182,90,.25); }
+    .spot::before { counter-increment: s; content: "0" counter(s); font: 600 12px/1 var(--latin); letter-spacing: .3em; color: var(--gold); }
+    .spot b { display: block; margin-top: 8px; font: 600 24px/1.4 var(--mincho); }
+    .spot span { font-size: 14px; color: var(--mute); }
+    .free { display: inline-block; margin-top: 8px; padding: 1px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--cream); color: var(--ink); }
+
+    /* points */
+    .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .point { padding: 26px; border-radius: 16px; background: rgba(247,238,220,.04); border: 1px solid rgba(247,238,220,.1); }
+    .point b { display: block; font: 600 22px/1.4 var(--mincho); margin-bottom: 6px; }
+    .point p { margin: 0; color: var(--mute); font-size: 15px; }
+
+    /* gallery */
+    .gallery { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+    .gallery img { flex: 0 0 min(640px, 86vw); border-radius: 14px; scroll-snap-align: center; }
+
+    /* end */
+    .end { padding: 96px 0 72px; text-align: center; background: radial-gradient(ellipse at 50% 100%, #2a2346 0%, var(--ink) 70%); }
+    .end .tagline { margin-top: 0; }
+    .en { max-width: 40em; margin: 56px auto 0; text-align: left; color: var(--mute); font-size: 15px; }
+    .en b { color: var(--cream); }
+    footer { padding: 36px 0 48px; text-align: center; font-size: 13px; color: var(--mute); border-top: 1px solid rgba(247,238,220,.08); }
+    footer a { margin: 0 10px; }
+
+    @media (max-width: 640px) {
+      .hero { padding-top: 48px; }
+      .mark { transform: scale(.78); margin-bottom: -40px; }
+      .film { border-radius: 14px; }
+      .cta { padding: 14px 22px; font-size: 15px; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="mark" aria-label="凪釣">
+        <svg width="230" height="230" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f9c66f"/><stop offset=".55" stop-color="#f0714b"/><stop offset="1" stop-color="#d9456a"/>
+            </linearGradient>
+            <mask id="cut"><rect width="200" height="200" fill="#fff"/>
+              <rect x="-10" y="116.5" width="220" height="3" fill="#000"/><rect x="-10" y="135.9" width="220" height="6.2" fill="#000"/>
+              <rect x="-10" y="155.3" width="220" height="9.4" fill="#000"/><rect x="-10" y="174.7" width="220" height="12.6" fill="#000"/>
+            </mask>
+          </defs>
+          <circle cx="100" cy="100" r="100" fill="url(#sun)" mask="url(#cut)"/>
+        </svg>
+        <h1>凪釣</h1>
+      </div>
+      <div class="rule"></div>
+      <div class="sub">FISHING RPG</div>
+      <p class="tagline">村から沖へ、ひとりの釣り旅</p>
+      <p class="lede">広告なしで、静かに本気の釣り。ルアーを投げて、合わせて、ドラグを信じて寄せる。iPhone のための釣りゲームです。</p>
+      <a class="cta" href="https://apps.apple.com/jp/app/id6840868956">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+        App Store で無料ダウンロード
+      </a>
+      <p class="price">湖と川は無料。ほかの釣り場はフル版（¥800・1回だけ）で開きます。</p>
+      <div class="film">
+        <video src="media/preview.mp4" poster="media/poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+      </div>
+    </div>
+  </header>
+
+  <section class="hook">
+    <div class="wrap">
+      <p class="big">切れるか、獲るか。</p>
+      <p class="small">魚の向きを読み、竿をさばき、糸が切れないところで寄せる。最後の数メートルで走る魚もいる。釣れた一匹は、長さと重さの入った釣果カードに残ります。</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="label">EXPLORE</div>
+      <h2>歩いて、話して、釣る。</h2>
+      <p class="intro">釣具屋と村人のいる小さな村から旅が始まります。頼みを聞き、腕を上げると、新しい釣り場が開いていきます。</p>
+      <div class="verbs">
+        <div class="verb"><img src="media/town-village.jpg" alt="村の地図と村人" loading="lazy"><div><b>歩く<small>WALK</small></b><p>地図をなぞって村を歩く。釣具屋で道具をそろえる。</p></div></div>
+        <div class="verb"><img src="media/scene-hit.jpg" alt="HIT!! の瞬間" loading="lazy"><div><b>掛ける<small>HOOK</small></b><p>アタリが来たら竿を立てて合わせる。HIT!! の一瞬がいちばん気持ちいい。</p></div></div>
+        <div class="verb"><img src="media/scene-catch.jpg" alt="釣果カード" loading="lazy"><div><b>獲る<small>LAND</small></b><p>寄せきったら釣果カード。共有も写真への保存もできる。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="label">FIELDS</div>
+      <h2>湖から、沖へ。</h2>
+      <p class="intro">5 つの釣り場に、40 種をこえる魚。それぞれの水には「ぬし」がいます。昼・夕まずめ・夜で、釣れる魚も変わります。</p>
+      <div class="spots">
+        <div class="spot"><b>霧の湖</b><span>最初の釣り場</span><br><span class="free">無料</span></div>
+        <div class="spot"><b>川</b><span>流れの中の一匹を</span><br><span class="free">無料</span></div>
+        <div class="spot"><b>海の堤防</b><span>テトラと潮目</span></div>
+        <div class="spot"><b>沖のマグロ船</b><span>鳥山を追って</span></div>
+        <div class="spot"><b>岬の磯</b><span>荒い磯のぬし</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="label">SCREENSHOTS</div>
+      <div class="gallery">
+        <img src="media/scene-hit.jpg" alt="湖で魚が掛かった瞬間" loading="lazy">
+        <img src="media/boatnew-day.jpg" alt="沖のマグロ船" loading="lazy">
+        <img src="media/scene-catch.jpg" alt="釣果カード" loading="lazy">
+        <img src="media/town-village.jpg" alt="村と村人" loading="lazy">
+        <img src="media/box-5b-1.jpg" alt="道具箱のリール" loading="lazy">
+        <img src="media/river-evening.jpg" alt="夕方の川" loading="lazy">
+        <img src="media/scene-dex.jpg" alt="魚の図鑑" loading="lazy">
+        <img src="media/profile-1.jpg" alt="名前と姿" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="label">QUIET</div>
+      <h2>静かに遊べる。</h2>
+      <div class="points" style="margin-top:36px">
+        <div class="point"><b>広告なし</b><p>途中で広告が出ることはありません。</p></div>
+        <div class="point"><b>通信なしで遊べる</b><p>電波のない釣り場でも。通信するのはフル版の購入と復元のときだけ。</p></div>
+        <div class="point"><b>アカウントなし</b><p>登録もログインもいりません。記録はこの iPhone の中だけ。</p></div>
+        <div class="point"><b>道具を選ぶ</b><p>竿・リール・ラインは Lv5 まで。スピニングかベイトか、ルアーの種類と色も。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <p class="tagline">村から沖へ、ひとりの釣り旅</p>
+      <a class="cta" href="https://apps.apple.com/jp/app/id6840868956">App Store で無料ダウンロード</a>
+      <p class="price">iPhone（iOS 17 以降）・日本語 / English</p>
+      <div class="en">
+        <p><b>Nagituri — a quiet fishing journey.</b> From a misty lake to a river, a breakwater, a tuna boat and a rocky cape. Cast a lure, set the hook, and trust your drag. Over 40 species, each water with its own master. No ads, no account, plays offline. The lake and the river are free; the other spots open with a one-time Full Version purchase. <a href="https://apps.apple.com/app/id6840868956">Get it on the App Store</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="https://name-shintaro.github.io/nagituri-support/">サポート / Support</a>
+    <a href="https://name-shintaro.github.io/nagituri-support/privacy.html">プライバシーポリシー / Privacy</a>
+    <p>© 2026 Shin. 凪釣 / Nagituri.</p>
+  </footer>
+</body>
+</html>
